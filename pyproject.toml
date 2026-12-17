@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctxbudget"
+version = "0.1.0"
+description = "How many context tokens does a RAG reader need? Context-selection strategies measured against a token budget on HotpotQA."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "rank-bm25>=0.2.2"]
+
+[project.optional-dependencies]
+llm = ["torch>=2.1", "transformers>=4.45", "sentence-transformers>=3.0", "datasets>=2.19"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+ctxbudget = "ctxbudget.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
